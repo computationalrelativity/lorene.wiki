@@ -38,7 +38,38 @@ and do the import
 git cvsimport -C lorene -r cvs -o cvs -k -d $CVSROOT Lorene
 ```
 
-Note that this creates a new git repository, so it should be done only once. The command can take time (a long coffe.)
+Note that this creates a new git repository, so it should be done only once. The command can take time (get a cafe...) Finally, you can do
+
+```
+git remote add origin git@github.com:computationalrelativity/lorene.git
+git branch -M main
+git push -u origin main
+```
+
+But you are not done ... Lorene has a couple of large files and those clash with GitHub's file size limit. The above command returns the following error:
+
+```
+Enumerating objects: 27256, done.
+Counting objects: 100% (27256/27256), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (5488/5488), done.
+Writing objects: 100% (27256/27256), 127.85 MiB | 2.48 MiB/s, done.
+Total 27256 (delta 21862), reused 26987 (delta 21691)
+remote: Resolving deltas: 100% (21862/21862), done.
+remote: error: Trace: 64a77f8b3a849f1bf2bbd53022ed82c7f192946b2a04bdba2c3fa788ee1a00ae
+remote: error: See https://gh.io/lfs for more information.
+remote: error: File Eos_tables/2_fluids/DDH_2f.d is 243.03 MB; this exceeds GitHub's file size limit of 100.00 MB
+remote: error: File Eos_tables/2_fluids/DDHdelta_2f.d is 242.45 MB; this exceeds GitHub's file size limit of 100.00 MB
+remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.
+```
+
+Since these files are probably not needed, I used the following fix 
+
+```
+git filter-branch -f --index-filter 'git rm --cached --ignore-unmatch Eos_tables/2_fluids/DDH_2f.d'
+git filter-branch -f --index-filter 'git rm --cached --ignore-unmatch Eos_tables/2_fluids/DDHdelta_2f.d'
+git push -u origin main
+```
 
 
 
@@ -47,7 +78,7 @@ Note that this creates a new git repository, so it should be done only once. The
 In order to import changes from the CVS 
 
  * Make sure you're in the root directory of your git repository. If you're anyplace else, it will try to do a fresh cvsimport that will again take forever.
- * Make sure you're on your master branch so that the changes can be merged (or rebased) into your local/topic branches.
+ * Make sure you're on your `main` branch so that the changes can be merged (or rebased) into your local/topic branches.
 
 then do
 
@@ -73,7 +104,7 @@ git cvsimport
 
 ## Local changes, exporting, cloning
 
-Local changes should be made on branches different from `master`, and merged to `master` only to export them back to CVS.
+Local changes should be made on branches different from `main`, and merged to `main` only to export them back to CVS.
 
 Local changes may be exported back to CVS in a couple of commands, see [this link](https://stackoverflow.com/questions/584522/how-to-export-revision-history-from-mercurial-or-git-to-cvs/586225#586225) in case you really want to do that.
 
@@ -91,4 +122,11 @@ and then
 ```
 git pull origin master
 ```
+
+
+## Special branch
+
+The repo has a special branch `installation` that contains a folder with information for the installation of LORENE on systems in used by the CoRe collaboration.
+
+This branch should **not** be merged to `main`
 
