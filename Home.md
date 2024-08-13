@@ -124,9 +124,8 @@ git pull origin master
 ```
 
 
-## Special branch
+## Special branches
 
-The repo has a special branch `installation` that contains a folder with information for the installation of LORENE on systems in used by the CoRe collaboration.
+The repo has a special branch `installation` that contains a folder with information for the installation of LORENE on systems in use by the CoRe collaboration. This branch should **not** be merged to `main`
 
-This branch should **not** be merged to `main`
 
