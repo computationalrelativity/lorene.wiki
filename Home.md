@@ -77,7 +77,7 @@ git push -u origin main
 
 In order to import changes from the CVS 
 
- * Make sure you're in the root directory of your git repository. If you're anyplace else, it will try to do a fresh cvsimport that will again take forever.
+ * Make sure you're in the root directory of your git repository. If you're anywhere else, it will try to do a fresh cvsimport that will again take forever.
  * Make sure you're on your `main` branch so that the changes can be merged (or rebased) into your local/topic branches.
 
 then do
@@ -100,6 +100,14 @@ and simply do
 git cvsimport
 ```
 
+
+**When to update?** One should check the LORENE CVS server. Assuming you have a local checkout of LORENE CVS (not this git repo!), change dir there and show commits (`-c`) from all users (`-a`) since a specified date:
+
+```
+cvs history -c 2024-08-13 -a
+```
+
+The utility script [LoreneCVS.sh](https://github.com/computationalrelativity/lorene/blob/installation/Installation/LoreneCVS.sh) can help to checkout or update LORENE CVS and to check history.
 
 
 ## Local changes, exporting, cloning
